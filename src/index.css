@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Anton", sans-serif;
   --font-fraunces: "Fraunces", serif;
   --font-sans: "Fraunces", serif;
 
@@ -41,17 +40,24 @@
   }
 }
 
-/* Display numbers: Anton (native single weight 400) */
-.font-display {
-  font-family: var(--font-display);
-  font-weight: 400;
-}
-
 /* Titles only: Fraunces editorial serif (always Black/Heavy 900 italic) */
 .font-fraunces {
   font-family: var(--font-fraunces);
   font-weight: 900;
   font-style: italic;
+}
+
+/* Silkscreen chicha contour for Fraunces poster bands */
+.chicha-stroke {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3.5px #000000;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.chicha-stroke-sm {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2.5px #000000;
+  text-shadow: 1.5px 1.5px 0 #000000;
 }
 
 /* Body & UI copy: Fraunces serif (light/normal via body + utilities) */

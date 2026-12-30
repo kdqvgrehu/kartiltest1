@@ -144,6 +144,12 @@ export interface PosterWordmarkProps {
   widthScale?: number[];
   /** Stretch to fill box completely (poster distortion) vs preserve proportions */
   stretch?: boolean;
+  /** Optional chicha-poster contour stroke behind glyph fill */
+  strokeColor?: string;
+  /** Stroke thickness in glyph units (paintOrder keeps fill razor clean) */
+  strokeWidth?: number;
+  /** Optional hard diagonal shadow offset in glyph units (chicha silkscreen feel) */
+  shadowOffset?: number;
   className?: string;
   ariaLabel?: string;
   ariaHidden?: boolean;
@@ -157,6 +163,9 @@ export function PosterWordmark({
   rhythm,
   widthScale,
   stretch = true,
+  strokeColor,
+  strokeWidth = 7,
+  shadowOffset = 0,
   className = 'w-full h-full block select-none',
   ariaLabel,
   ariaHidden,
@@ -191,16 +200,17 @@ export function PosterWordmark({
     });
 
     const maxRhythm = rhythm ? Math.max(...rhythm, 1) : 1;
-    const topPad = hasAcute ? 27 : Math.max(0, (maxRhythm - 1) * 100);
-    const totalW = Math.max(x, 1);
-    const totalH = 100 + topPad;
+    const strokePad = strokeColor ? Math.ceil(strokeWidth / 2) + 1 : 0;
+    const topPad = (hasAcute ? 27 : Math.max(0, (maxRhythm - 1) * 100)) + strokePad;
+    const totalW = Math.max(x, 1) + strokePad * 2 + shadowOffset;
+    const totalH = 100 + topPad + strokePad + shadowOffset;
 
-    return { items, totalW, totalH, topPad };
-  }, [text, fill, accentColors, gap, rhythm, widthScale]);
+    return { items, totalW, totalH, topPad, strokePad };
+  }, [text, fill, accentColors, gap, rhythm, widthScale, strokeColor, strokeWidth, shadowOffset]);
 
   return (
     <svg
-      viewBox={`0 ${-layout.topPad} ${layout.totalW} ${layout.totalH}`}
+      viewBox={`${-layout.strokePad} ${-layout.topPad} ${layout.totalW} ${layout.totalH}`}
       preserveAspectRatio={stretch ? 'none' : 'xMidYMid meet'}
       className={className}
       role={ariaHidden ? undefined : 'img'}
@@ -212,9 +222,45 @@ export function PosterWordmark({
           key={`${item.ch}-${item.idx}`}
           transform={`translate(${item.posX}, ${item.translateY}) scale(${item.sx}, ${item.sy})`}
         >
-          <path d={item.glyph.d} fill={item.color} fillRule="evenodd" />
+          {strokeColor && shadowOffset > 0 && (
+            <g transform={`translate(${shadowOffset}, ${shadowOffset})`}>
+              <path
+                d={item.glyph.d}
+                fill={strokeColor}
+                fillRule="evenodd"
+                stroke={strokeColor}
+                strokeWidth={strokeWidth}
+                strokeLinejoin="round"
+              />
+              {item.glyph.acuteD && (
+                <path
+                  d={item.glyph.acuteD}
+                  fill={strokeColor}
+                  stroke={strokeColor}
+                  strokeWidth={strokeWidth}
+                  strokeLinejoin="round"
+                />
+              )}
+            </g>
+          )}
+          <path
+            d={item.glyph.d}
+            fill={item.color}
+            fillRule="evenodd"
+            stroke={strokeColor}
+            strokeWidth={strokeColor ? strokeWidth : undefined}
+            strokeLinejoin="round"
+            style={strokeColor ? { paintOrder: 'stroke fill' } : undefined}
+          />
           {item.glyph.acuteD && (
-            <path d={item.glyph.acuteD} fill={item.color} />
+            <path
+              d={item.glyph.acuteD}
+              fill={item.color}
+              stroke={strokeColor}
+              strokeWidth={strokeColor ? strokeWidth : undefined}
+              strokeLinejoin="round"
+              style={strokeColor ? { paintOrder: 'stroke fill' } : undefined}
+            />
           )}
         </g>
       ))}

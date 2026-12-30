@@ -50,7 +50,10 @@ export function CalendarView({
           <PosterWordmark
             text="CAL."
             fill="#F5DC00"
-            gap={4}
+            gap={5}
+            strokeColor="#000000"
+            strokeWidth={7}
+            shadowOffset={5}
             widthScale={[1.12, 1.16, 0.94, 1.08]}
             rhythm={[1.0, 1.06, 0.94, 1.0]}
             ariaLabel="CAL."
@@ -62,12 +65,15 @@ export function CalendarView({
             <PosterWordmark
               text={String(totalWeekDishes)}
               fill="#0000FF"
-              gap={4}
+              gap={5}
+              strokeColor="#000000"
+              strokeWidth={6}
+              shadowOffset={4}
               stretch={String(totalWeekDishes).length >= 2}
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-black italic text-[11px] leading-none text-[#0000FF]">
+          <span className="font-fraunces font-black italic text-[11px] leading-none text-[#0000FF] chicha-stroke-sm pr-0.5 pb-0.5">
             en semana
           </span>
         </div>
@@ -75,7 +81,7 @@ export function CalendarView({
 
       {/* FRANJA 2: Slim lime week range strip */}
       <section className="w-full bg-[#74E300] text-[#B5004C] px-4 py-1.5 flex items-center justify-between">
-        <span className="font-fraunces font-black italic text-[16px] leading-none tabular-nums">
+        <span className="font-fraunces font-black italic text-[16px] leading-tight tabular-nums chicha-stroke pr-1 pb-0.5">
           {weekRangeLabel}
         </span>
         <div className="flex items-center gap-1.5">

@@ -123,7 +123,10 @@ export function MenuView({
           <PosterWordmark
             text="MENÚ"
             fill="#F01E72"
-            gap={3}
+            gap={4}
+            strokeColor="#000000"
+            strokeWidth={7}
+            shadowOffset={5}
             widthScale={[1.12, 0.86, 0.98, 1.06]}
             rhythm={[1.0, 0.94, 0.98, 1.0]}
             ariaLabel="MENÚ"
@@ -135,13 +138,16 @@ export function MenuView({
             <PosterWordmark
               text={String(dishes.length)}
               fill="#F5DC00"
-              gap={4}
+              gap={5}
+              strokeColor="#000000"
+              strokeWidth={7}
+              shadowOffset={4}
               rhythm={String(dishes.length).length === 2 ? [1.0, 0.92] : undefined}
               stretch={String(dishes.length).length >= 2}
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-black italic text-[12px] leading-none text-[#F5DC00]">
+          <span className="font-fraunces font-black italic text-[12px] leading-none text-[#F5DC00] chicha-stroke-sm pr-0.5 pb-0.5">
             platos
           </span>
         </div>
@@ -155,7 +161,7 @@ export function MenuView({
           className="w-full px-4 py-1.5 text-left flex items-center justify-between gap-3 cursor-pointer group"
         >
           <div className="min-w-0 flex items-baseline gap-2.5">
-            <h2 className="font-fraunces font-black italic text-[22px] leading-none tracking-[-0.02em] text-[#B5004C] truncate">
+            <h2 className="font-fraunces font-black italic text-[22px] leading-tight tracking-[-0.02em] text-[#B5004C] chicha-stroke truncate pr-1 pb-0.5">
               {toEditorialTitle(selectedDayLabel)}
             </h2>
             <span className="font-outfit font-bold text-[10px] uppercase tracking-[0.04em] text-[#9E0042] flex items-center gap-0.5 shrink-0 group-hover:translate-x-0.5 transition-transform">
@@ -169,6 +175,9 @@ export function MenuView({
               text={String(selectedDayEntries.length)}
               fill="#B5004C"
               gap={3}
+              strokeColor="#000000"
+              strokeWidth={6}
+              shadowOffset={3}
               stretch={false}
               className="h-full w-auto block select-none"
               ariaHidden
@@ -180,7 +189,7 @@ export function MenuView({
       {/* FRANJA 3: Week selector with full-bleed slim yellow band on "Semana" */}
       <section aria-label="Selector de semana" className="w-full bg-black">
         <div className="w-full bg-[#0000FF] text-[#F5DC00] px-4 py-1 flex items-center justify-between">
-          <span className="font-fraunces font-black italic text-[14px] leading-none tabular-nums">
+          <span className="font-fraunces font-black italic text-[14px] leading-tight tabular-nums chicha-stroke-sm pr-0.5 pb-0.5">
             Semana, {weekRangeLabel}
           </span>
 
@@ -218,25 +227,32 @@ export function MenuView({
                 aria-pressed={isSelected}
                 className={`flex flex-col items-center justify-center h-[46px] transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#F01E72] text-[#F5DC00]'
+                    ? 'bg-[#E02438] text-white'
                     : dayCount > 0
-                      ? 'bg-black text-[#74E300] hover:text-white'
+                      ? 'bg-black text-[#38B6DB] hover:text-white'
                       : 'bg-black text-[#D1D1D6] hover:text-white'
                 }`}
               >
                 <span
                   className={`font-outfit text-[9px] font-bold leading-none uppercase tracking-[0.04em] ${
                     isSelected
-                      ? 'text-[#F5DC00]'
+                      ? 'text-white'
                       : dayCount > 0
-                        ? 'text-[#74E300]'
+                        ? 'text-[#38B6DB]'
                         : 'text-[#8E8E93]'
                   }`}
                 >
                   {day.letter}
                 </span>
-                <span className="font-display text-[20px] leading-[0.95] tabular-nums mt-0.5">
-                  {day.dayNumber}
+                <span className="h-[20px] mt-1 flex items-center justify-center">
+                  <PosterWordmark
+                    text={String(day.dayNumber)}
+                    fill="currentColor"
+                    gap={4}
+                    stretch={false}
+                    className="h-full w-auto block select-none"
+                    ariaHidden
+                  />
                 </span>
               </button>
             );

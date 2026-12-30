@@ -40,8 +40,11 @@ export function PendingView({
         <div className="col-span-8 bg-[#74E300] flex items-center justify-center px-2 py-1.5 h-[78px] overflow-hidden">
           <PosterWordmark
             text="PEND."
-            fill="#B5004C"
-            gap={3}
+            fill="#F01E72"
+            gap={4}
+            strokeColor="#000000"
+            strokeWidth={7}
+            shadowOffset={5}
             widthScale={[1.08, 0.86, 1.06, 1.04, 1.08]}
             rhythm={[1.04, 0.94, 1.02, 0.96, 1.0]}
             ariaLabel="PEND."
@@ -53,12 +56,15 @@ export function PendingView({
             <PosterWordmark
               text={String(pendingCount)}
               fill="#FFFFFF"
-              gap={4}
+              gap={5}
+              strokeColor="#000000"
+              strokeWidth={7}
+              shadowOffset={4}
               stretch={String(pendingCount).length >= 2}
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-black italic text-[12px] leading-none text-white">
+          <span className="font-fraunces font-black italic text-[12px] leading-none text-white chicha-stroke-sm pr-0.5 pb-0.5">
             activas
           </span>
         </div>
@@ -66,7 +72,7 @@ export function PendingView({
 
       {/* FRANJA 2: Slim yellow subtitle strip */}
       <section className="w-full bg-[#F5DC00] text-[#E02438] px-4 py-1.5">
-        <p className="font-fraunces font-black italic text-[16px] leading-none">
+        <p className="font-fraunces font-black italic text-[16px] leading-tight chicha-stroke pr-1 pb-0.5">
           Preparación y tareas de cocina
         </p>
       </section>

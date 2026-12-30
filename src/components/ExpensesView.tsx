@@ -79,7 +79,10 @@ export function ExpensesView({
           <PosterWordmark
             text="GASTOS"
             fill="#FFFFFF"
-            gap={3}
+            gap={4}
+            strokeColor="#000000"
+            strokeWidth={7}
+            shadowOffset={5}
             widthScale={[1.04, 1.0, 0.9, 0.84, 0.98, 0.92]}
             rhythm={[1.02, 0.95, 1.04, 0.96, 1.0, 0.94]}
             ariaLabel="GASTOS"
@@ -91,20 +94,23 @@ export function ExpensesView({
             <PosterWordmark
               text={totalSpent.toFixed(0)}
               fill="#E02438"
-              gap={4}
+              gap={5}
+              strokeColor="#000000"
+              strokeWidth={6}
+              shadowOffset={4}
               stretch={totalSpent.toFixed(0).length >= 2}
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-black italic text-[11px] leading-none text-[#E02438] tabular-nums">
+          <span className="font-fraunces font-black italic text-[11px] leading-none text-[#E02438] tabular-nums chicha-stroke-sm pr-0.5 pb-0.5">
             .{totalSpent.toFixed(2).split('.')[1]} total
           </span>
         </div>
       </section>
 
       {/* FRANJA 2: Slim celeste subtitle strip */}
-      <section className="w-full bg-[#38B6DB] text-black px-4 py-1.5">
-        <p className="font-fraunces font-black italic text-[16px] leading-none">
+      <section className="w-full bg-[#38B6DB] text-[#F5DC00] px-4 py-1.5">
+        <p className="font-fraunces font-black italic text-[16px] leading-tight chicha-stroke pr-1 pb-0.5">
           Control semanal
         </p>
       </section>
@@ -116,9 +122,16 @@ export function ExpensesView({
             <span className="font-outfit text-[11px] font-semibold block truncate text-[#8E8E93]">
               {cat === 'Comida hecha' ? 'Comida' : cat}
             </span>
-            <span className="font-display text-[28px] leading-tight text-white tabular-nums">
-              {byCategory[cat].toFixed(0)}
-            </span>
+            <div className="h-[24px] mt-1 flex items-center justify-start">
+              <PosterWordmark
+                text={byCategory[cat].toFixed(0)}
+                fill="#FFFFFF"
+                gap={4}
+                stretch={false}
+                className="h-full w-auto max-w-full block select-none"
+                ariaLabel={byCategory[cat].toFixed(0)}
+              />
+            </div>
           </div>
         ))}
       </section>
@@ -223,9 +236,16 @@ export function ExpensesView({
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-display text-[28px] leading-none text-[#F5F5F2] tabular-nums">
-                    {item.amount.toFixed(2)}
-                  </span>
+                  <div className="h-[22px] flex items-center justify-end">
+                    <PosterWordmark
+                      text={item.amount.toFixed(2)}
+                      fill="#F5F5F2"
+                      gap={4}
+                      stretch={false}
+                      className="h-full w-auto block select-none"
+                      ariaLabel={item.amount.toFixed(2)}
+                    />
+                  </div>
                   <button
                     type="button"
                     onClick={() => onDeleteExpense(item.id)}

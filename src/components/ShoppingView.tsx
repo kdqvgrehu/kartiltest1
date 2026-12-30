@@ -131,7 +131,10 @@ export function ShoppingView({
           <PosterWordmark
             text="COMPRAS"
             fill="#F5DC00"
-            gap={3}
+            gap={4}
+            strokeColor="#000000"
+            strokeWidth={7}
+            shadowOffset={5}
             widthScale={[0.92, 0.84, 1.0, 0.9, 0.92, 0.96, 0.9]}
             rhythm={[1.0, 0.94, 1.02, 0.95, 1.0, 0.94, 1.0]}
             ariaLabel="COMPRAS"
@@ -142,13 +145,16 @@ export function ShoppingView({
           <div className="w-full h-[50px]">
             <PosterWordmark
               text={String(totalPending)}
-              fill="#000000"
-              gap={4}
+              fill="#F5DC00"
+              gap={5}
+              strokeColor="#000000"
+              strokeWidth={7}
+              shadowOffset={4}
               stretch={String(totalPending).length >= 2}
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-black italic text-[12px] leading-none text-black">
+          <span className="font-fraunces font-black italic text-[12px] leading-none text-[#F5DC00] chicha-stroke-sm pr-0.5 pb-0.5">
             faltan
           </span>
         </div>
@@ -156,7 +162,7 @@ export function ShoppingView({
 
       {/* FRANJA 2: Slim lime week range strip */}
       <section className="w-full bg-[#74E300] text-[#B5004C] px-4 py-1.5">
-        <p className="font-fraunces font-black italic text-[16px] leading-none tabular-nums">
+        <p className="font-fraunces font-black italic text-[16px] leading-tight tabular-nums chicha-stroke pr-1 pb-0.5">
           {weekRangeLabel}
         </p>
       </section>
@@ -221,7 +227,7 @@ export function ShoppingView({
         {visibleManual.length > 0 && (
           <section>
             <div className="w-full bg-[#0000FF] px-4 py-1.5 mb-4">
-              <h2 className="font-fraunces font-black italic text-[18px] leading-none text-[#F5DC00]">
+              <h2 className="font-fraunces font-black italic text-[18px] leading-tight text-[#F5DC00] chicha-stroke pr-1 pb-0.5">
                 Extras
               </h2>
             </div>
@@ -264,7 +270,7 @@ export function ShoppingView({
 
         <section>
           <div className="w-full bg-[#74E300] px-4 py-1.5 mb-4">
-            <h2 className="font-fraunces font-black italic text-[18px] leading-none text-[#B5004C]">
+            <h2 className="font-fraunces font-black italic text-[18px] leading-tight text-[#B5004C] chicha-stroke pr-1 pb-0.5">
               De tu menú semanal
             </h2>
           </div>
