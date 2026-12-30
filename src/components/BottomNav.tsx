@@ -1,5 +1,11 @@
+import {
+  Calendar,
+  CheckSquare,
+  ShoppingBag,
+  UtensilsCrossed,
+  Wallet,
+} from 'lucide-react';
 import { TabKey } from '../types';
-import { PosterWordmark } from './PosterWordmark';
 
 interface BottomNavProps {
   activeTab: TabKey;
@@ -10,60 +16,16 @@ interface BottomNavProps {
   };
 }
 
-/**
- * Floating squarish monochrome tab bar (solid matte, no liquid glass):
- * - Detached opaque obsidian bar with crisp rounded-[12px] corners
- * - Active tab snaps to solid white with pure black deformed SVG wordmarks
- * - Inactive tabs render muted white SVG wordmarks
- */
 const NAV_ITEMS: Array<{
   key: TabKey;
   label: string;
-  growClass: string;
-  heightClass: string;
-  rhythm?: number[];
-  widthScale?: number[];
+  Icon: typeof Calendar;
 }> = [
-  {
-    key: 'cal',
-    label: 'CAL.',
-    growClass: 'flex-[1]',
-    heightClass: 'h-[13px]',
-    rhythm: [1.0, 0.92, 1.0, 0.9],
-    widthScale: [1.08, 0.95, 1.0, 1.05],
-  },
-  {
-    key: 'menu',
-    label: 'MENÚ',
-    growClass: 'flex-[1.15]',
-    heightClass: 'h-[16.5px] -mt-[3.5px]',
-    rhythm: [1.0, 0.92, 1.0, 0.95],
-    widthScale: [1.06, 0.94, 1.0, 1.04],
-  },
-  {
-    key: 'compras',
-    label: 'COMPRAS',
-    growClass: 'flex-[2.1]',
-    heightClass: 'h-[13px]',
-    rhythm: [1.0, 0.9, 1.02, 0.94, 1.0, 0.92, 1.0],
-    widthScale: [1.02, 0.94, 1.04, 0.96, 1.0, 0.94, 1.02],
-  },
-  {
-    key: 'pend',
-    label: 'PEND.',
-    growClass: 'flex-[1.25]',
-    heightClass: 'h-[13px]',
-    rhythm: [1.0, 0.92, 1.0, 0.94, 0.9],
-    widthScale: [1.04, 0.94, 1.02, 1.0, 1.05],
-  },
-  {
-    key: 'gastos',
-    label: 'GASTOS',
-    growClass: 'flex-[1.6]',
-    heightClass: 'h-[13px]',
-    rhythm: [1.0, 0.92, 1.0, 0.9, 1.0, 0.94],
-    widthScale: [1.04, 0.94, 1.0, 0.96, 1.02, 1.0],
-  },
+  { key: 'cal', label: 'Calendario', Icon: Calendar },
+  { key: 'menu', label: 'Menú', Icon: UtensilsCrossed },
+  { key: 'compras', label: 'Compras', Icon: ShoppingBag },
+  { key: 'pend', label: 'Pendientes', Icon: CheckSquare },
+  { key: 'gastos', label: 'Gastos', Icon: Wallet },
 ];
 
 export function BottomNav({ activeTab, onSelectTab, counts }: BottomNavProps) {
@@ -73,13 +35,20 @@ export function BottomNav({ activeTab, onSelectTab, counts }: BottomNavProps) {
       className="fixed bottom-0 left-0 right-0 z-40 flex justify-center pointer-events-none"
       style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
     >
-      <div className="w-full max-w-[390px] px-3 pointer-events-none">
-        <div className="pointer-events-auto flex items-stretch gap-1 h-[48px] p-1 rounded-[12px] bg-[#0E0E10] border border-white/18 shadow-[0_10px_28px_rgba(0,0,0,0.88)]">
-          {NAV_ITEMS.map(({ key, label, growClass, heightClass, rhythm, widthScale }) => {
+      <div className="w-full max-w-[390px] px-4 pointer-events-none">
+        <div
+          className="pointer-events-auto relative grid grid-cols-5 items-center h-[56px] p-1.5 rounded-full backdrop-blur-2xl backdrop-saturate-150 bg-white/[0.10] border border-white/25 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.42),inset_0_-1px_1px_rgba(0,0,0,0.28),0_14px_34px_rgba(0,0,0,0.72)] overflow-hidden"
+        >
+          {/* Subtle liquid-glass specular sheen along the upper half */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-3 top-0 h-[45%] rounded-b-full bg-gradient-to-b from-white/[0.20] to-transparent"
+          />
+
+          {NAV_ITEMS.map(({ key, label, Icon }) => {
             const isActive = activeTab === key;
             const badge =
               key === 'compras' ? counts?.compras : key === 'pend' ? counts?.pend : undefined;
-            const ink = isActive ? '#000000' : '#B8B8BE';
 
             return (
               <button
@@ -88,32 +57,26 @@ export function BottomNav({ activeTab, onSelectTab, counts }: BottomNavProps) {
                 onClick={() => onSelectTab(key)}
                 aria-current={isActive ? 'page' : undefined}
                 aria-label={label}
-                className={`${growClass} min-w-0 flex items-center justify-center gap-[3px] h-full rounded-[8px] cursor-pointer transition-colors px-[5px] overflow-hidden ${
+                className={`relative z-10 flex items-center justify-center h-full rounded-full cursor-pointer transition-all duration-200 ${
                   isActive
-                    ? 'bg-white text-black'
-                    : 'bg-transparent text-[#B8B8BE] hover:text-white'
+                    ? 'bg-white/92 text-black shadow-[0_2px_10px_rgba(255,255,255,0.18),inset_0_1px_0_rgba(255,255,255,1)]'
+                    : 'text-white/75 hover:text-white hover:bg-white/10'
                 }`}
               >
-                <span className={`block flex-1 min-w-0 ${heightClass}`}>
-                  <PosterWordmark
-                    text={label}
-                    fill={ink}
-                    gap={3}
-                    rhythm={rhythm}
-                    widthScale={widthScale}
-                    stretch
-                    ariaHidden
-                  />
+                <span className="relative inline-flex items-center justify-center">
+                  <Icon className="w-[21px] h-[21px]" strokeWidth={isActive ? 2.3 : 1.9} />
+                  {badge !== undefined && badge > 0 && (
+                    <span
+                      className={`absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full flex items-center justify-center text-[9px] font-bold leading-none tabular-nums ${
+                        isActive
+                          ? 'bg-black text-white'
+                          : 'bg-[#F01E72] text-white shadow-[0_0_0_1.5px_rgba(20,20,22,0.75)]'
+                      }`}
+                    >
+                      {badge > 99 ? '99+' : badge}
+                    </span>
+                  )}
                 </span>
-                {badge !== undefined && badge > 0 && (
-                  <span
-                    className={`font-outfit text-[10px] leading-none font-bold tabular-nums shrink-0 ${
-                      isActive ? 'text-black' : 'text-white/85'
-                    }`}
-                  >
-                    {badge > 99 ? '99+' : badge}
-                  </span>
-                )}
               </button>
             );
           })}

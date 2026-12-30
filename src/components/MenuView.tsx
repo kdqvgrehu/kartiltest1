@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import {
   CATEGORY_LABEL,
   CATEGORY_LIST,
@@ -31,12 +31,12 @@ const LOWERCASE_WORDS = new Set(['a', 'al', 'con', 'de', 'del', 'en', 'la', 'las
 
 const CATEGORY_ACTIVE_COLOR: Record<CategoryKey, string> = {
   TODO: '#F5DC00',
-  POLLO: '#F06424',
+  POLLO: '#74E300',
   CERDO: '#F01E72',
   RES: '#E02438',
   PESCADO: '#38B6DB',
   HUEVO: '#F5DC00',
-  EMBUTIDO: '#3B66B8',
+  EMBUTIDO: '#0000FF',
 };
 
 function toEditorialTitle(str: string): string {
@@ -141,7 +141,7 @@ export function MenuView({
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-bold italic text-[12px] leading-none text-[#F5DC00]">
+          <span className="font-fraunces font-black italic text-[12px] leading-none text-[#F5DC00]">
             platos
           </span>
         </div>
@@ -155,7 +155,7 @@ export function MenuView({
           className="w-full px-4 py-1.5 text-left flex items-center justify-between gap-3 cursor-pointer group"
         >
           <div className="min-w-0 flex items-baseline gap-2.5">
-            <h2 className="font-fraunces font-bold italic text-[22px] leading-none tracking-[-0.02em] text-[#B5004C] truncate">
+            <h2 className="font-fraunces font-black italic text-[22px] leading-none tracking-[-0.02em] text-[#B5004C] truncate">
               {toEditorialTitle(selectedDayLabel)}
             </h2>
             <span className="font-outfit font-bold text-[10px] uppercase tracking-[0.04em] text-[#9E0042] flex items-center gap-0.5 shrink-0 group-hover:translate-x-0.5 transition-transform">
@@ -179,8 +179,8 @@ export function MenuView({
 
       {/* FRANJA 3: Week selector with full-bleed slim yellow band on "Semana" */}
       <section aria-label="Selector de semana" className="w-full bg-black">
-        <div className="w-full bg-[#F5DC00] text-[#F01E72] px-4 py-1 flex items-center justify-between">
-          <span className="font-outfit font-bold text-[11px] tracking-[0.04em] uppercase tabular-nums">
+        <div className="w-full bg-[#0000FF] text-[#F5DC00] px-4 py-1 flex items-center justify-between">
+          <span className="font-fraunces font-black italic text-[14px] leading-none tabular-nums">
             Semana, {weekRangeLabel}
           </span>
 
@@ -189,7 +189,7 @@ export function MenuView({
               type="button"
               onClick={() => onChangeWeek(-1)}
               aria-label="Semana anterior"
-              className="w-6 h-6 flex items-center justify-center text-[#F01E72] hover:opacity-65 cursor-pointer transition-opacity"
+              className="w-6 h-6 flex items-center justify-center text-[#F5DC00] hover:text-white cursor-pointer transition-colors"
             >
               <ChevronLeft className="w-4 h-4" strokeWidth={2.8} />
             </button>
@@ -197,7 +197,7 @@ export function MenuView({
               type="button"
               onClick={() => onChangeWeek(1)}
               aria-label="Semana siguiente"
-              className="w-6 h-6 flex items-center justify-center text-[#F01E72] hover:opacity-65 cursor-pointer transition-opacity"
+              className="w-6 h-6 flex items-center justify-center text-[#F5DC00] hover:text-white cursor-pointer transition-colors"
             >
               <ChevronRight className="w-4 h-4" strokeWidth={2.8} />
             </button>
@@ -235,7 +235,7 @@ export function MenuView({
                 >
                   {day.letter}
                 </span>
-                <span className="font-display text-[20px] leading-[0.9] tabular-nums mt-0.5">
+                <span className="font-display text-[20px] leading-[0.95] tabular-nums mt-0.5">
                   {day.dayNumber}
                 </span>
               </button>
@@ -247,14 +247,13 @@ export function MenuView({
       {/* Compact flush search strip */}
       <section className="w-full bg-[#141416] mt-1.5">
         <div className="flex items-center h-9 px-4">
-          <Search className="w-3.5 h-3.5 text-[#F01E72] shrink-0 mr-2.5" strokeWidth={2.5} />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Buscar plato o ingrediente..."
             aria-label="Buscar plato o ingrediente"
-            className="w-full h-full bg-transparent font-outfit font-medium text-white placeholder:text-[#8E8E93] text-[13px] focus:outline-none"
+            className="w-full h-full bg-transparent font-outfit font-medium text-white placeholder:text-[#8E8E93] text-[13px] caret-white focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -337,7 +336,7 @@ export function MenuView({
       <section className="px-4 pt-3.5" aria-label="Lista de platos">
         {filteredDishes.length === 0 ? (
           <div className="py-14">
-            <p className="font-fraunces font-bold italic text-[26px] text-white">
+            <p className="font-fraunces font-black italic text-[26px] text-white">
               Sin resultados
             </p>
             <button
@@ -358,10 +357,6 @@ export function MenuView({
             {filteredDishes.map((dish) => {
               const addedCount = dishCountsOnDay[dish.id] || 0;
               const isJustAdded = justAddedId === dish.id;
-              const metaParts = [
-                CATEGORY_LABEL[dish.category],
-                ...dish.modes.map((m) => (m === 'HACER' ? 'Hacer' : 'Comprar')),
-              ];
 
               return (
                 <li
@@ -373,13 +368,18 @@ export function MenuView({
                     onClick={() => onEditDish(dish)}
                     className="min-w-0 flex-1 text-left cursor-pointer group"
                   >
-                    <h3 className="font-outfit font-semibold text-[18px] leading-[1.2] tracking-[-0.01em] text-[#F5F5F2] group-hover:text-[#F5DC00] transition-colors truncate">
+                    <h3 className="font-outfit font-normal text-[18px] leading-[1.2] tracking-[-0.01em] text-[#F5F5F2] group-hover:text-white transition-colors truncate">
                       {toEditorialTitle(dish.name)}
                     </h3>
                     <div className="flex items-center flex-wrap font-outfit text-[11px] text-[#8E8E93] mt-0.5 tabular-nums">
-                      <span>{metaParts.join(', ')}</span>
+                      <span>
+                        {[
+                          CATEGORY_LABEL[dish.category],
+                          ...dish.modes.map((m) => (m === 'HACER' ? 'Hacer' : 'Comprar')),
+                        ].join(', ')}
+                      </span>
                       {addedCount > 0 && (
-                        <span className="text-[#74E300] font-semibold">
+                        <span className="text-[#F5F5F2] font-semibold">
                           , {addedCount} hoy
                         </span>
                       )}
@@ -390,7 +390,7 @@ export function MenuView({
                     <button
                       type="button"
                       onClick={() => onEditDish(dish)}
-                      className="font-outfit text-[11px] font-medium text-[#8E8E93] hover:text-[#38B6DB] transition-colors cursor-pointer py-1"
+                      className="font-outfit text-[11px] font-medium text-[#8E8E93] hover:text-white transition-colors cursor-pointer py-1"
                     >
                       Editar
                     </button>
@@ -400,8 +400,8 @@ export function MenuView({
                       onClick={() => handleAdd(dish.id)}
                       className={`font-outfit text-[11px] font-bold transition-colors cursor-pointer py-1 flex items-center gap-1 ${
                         isJustAdded
-                          ? 'text-[#74E300]'
-                          : 'text-[#F5DC00] hover:text-white'
+                          ? 'text-white'
+                          : 'text-[#F5F5F2] hover:text-[#AEAEB2]'
                       }`}
                     >
                       {isJustAdded ? (

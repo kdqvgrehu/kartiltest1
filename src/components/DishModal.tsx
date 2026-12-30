@@ -96,7 +96,7 @@ export function DishModal({ isOpen, dish, onClose, onSave, onDelete }: DishModal
         <div className="flex items-center justify-between px-4 pt-5 pb-4">
           <h2
             id="dish-modal-title"
-            className="font-fraunces font-bold italic text-[28px] leading-tight text-[#F5F5F2]"
+            className="font-fraunces font-black italic text-[28px] leading-tight text-[#F5F5F2]"
           >
             {dish ? 'Editar plato' : 'Nuevo plato'}
           </h2>

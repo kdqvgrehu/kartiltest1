@@ -46,10 +46,10 @@ export function CalendarView({
     <div className="animate-kartil-in pb-10">
       {/* FRANJA 1: Bold deformed poster slab band */}
       <section className="w-full grid grid-cols-12 items-stretch">
-        <div className="col-span-8 bg-[#F5DC00] flex items-center justify-center px-2 py-1.5 h-[78px] overflow-hidden">
+        <div className="col-span-8 bg-[#0000FF] flex items-center justify-center px-2 py-1.5 h-[78px] overflow-hidden">
           <PosterWordmark
             text="CAL."
-            fill="#F01E72"
+            fill="#F5DC00"
             gap={4}
             widthScale={[1.12, 1.16, 0.94, 1.08]}
             rhythm={[1.0, 1.06, 0.94, 1.0]}
@@ -57,17 +57,17 @@ export function CalendarView({
           />
         </div>
 
-        <div className="col-span-4 bg-[#F01E72] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
+        <div className="col-span-4 bg-[#F5DC00] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
           <div className="w-full h-[50px]">
             <PosterWordmark
               text={String(totalWeekDishes)}
-              fill="#F5DC00"
+              fill="#0000FF"
               gap={4}
               stretch={String(totalWeekDishes).length >= 2}
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-bold italic text-[11px] leading-none text-[#F5DC00]">
+          <span className="font-fraunces font-black italic text-[11px] leading-none text-[#0000FF]">
             en semana
           </span>
         </div>
@@ -75,7 +75,7 @@ export function CalendarView({
 
       {/* FRANJA 2: Slim lime week range strip */}
       <section className="w-full bg-[#74E300] text-[#B5004C] px-4 py-1.5 flex items-center justify-between">
-        <span className="font-fraunces font-bold italic text-[16px] leading-none tabular-nums">
+        <span className="font-fraunces font-black italic text-[16px] leading-none tabular-nums">
           {weekRangeLabel}
         </span>
         <div className="flex items-center gap-1.5">
@@ -120,9 +120,9 @@ export function CalendarView({
             <div key={day.dateKey}>
               <div className="flex items-baseline justify-between mb-2">
                 <h2
-                  className={`font-fraunces font-bold text-[22px] leading-none ${
+                  className={`font-fraunces font-black italic text-[22px] leading-none ${
                     isSelected
-                      ? 'text-[#F01E72] italic'
+                      ? 'text-[#F01E72]'
                       : entries.length > 0
                         ? 'text-[#74E300]'
                         : 'text-[#F5F5F2]'
@@ -134,7 +134,7 @@ export function CalendarView({
                 <button
                   type="button"
                   onClick={() => onJumpToMenuForDay(day.dateKey)}
-                  className="font-outfit font-bold text-[11px] uppercase tracking-[0.04em] text-[#F5DC00] hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
+                  className="font-outfit font-bold text-[11px] uppercase tracking-[0.04em] text-[#D1D1D6] hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>Añadir</span>
                   <ArrowRight className="w-3 h-3" strokeWidth={2.6} />

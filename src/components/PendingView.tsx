@@ -48,25 +48,25 @@ export function PendingView({
           />
         </div>
 
-        <div className="col-span-4 bg-[#F01E72] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
+        <div className="col-span-4 bg-[#E02438] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
           <div className="w-full h-[50px]">
             <PosterWordmark
               text={String(pendingCount)}
-              fill="#F5DC00"
+              fill="#FFFFFF"
               gap={4}
               stretch={String(pendingCount).length >= 2}
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-bold italic text-[12px] leading-none text-[#F5DC00]">
+          <span className="font-fraunces font-black italic text-[12px] leading-none text-white">
             activas
           </span>
         </div>
       </section>
 
       {/* FRANJA 2: Slim yellow subtitle strip */}
-      <section className="w-full bg-[#F5DC00] text-[#F01E72] px-4 py-1.5">
-        <p className="font-fraunces font-bold italic text-[16px] leading-none">
+      <section className="w-full bg-[#F5DC00] text-[#E02438] px-4 py-1.5">
+        <p className="font-fraunces font-black italic text-[16px] leading-none">
           Preparación y tareas de cocina
         </p>
       </section>
@@ -83,7 +83,7 @@ export function PendingView({
         />
         <button
           type="submit"
-          className="font-outfit font-bold text-[13px] text-[#74E300] hover:text-white flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
+          className="font-outfit font-bold text-[13px] text-[#F5F5F2] hover:text-[#AEAEB2] flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
         >
           <span>Añadir</span>
           <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.6} />
@@ -105,7 +105,7 @@ export function PendingView({
 
         {tasks.length === 0 ? (
           <div className="py-12">
-            <p className="font-fraunces font-bold italic text-[32px] text-white">
+            <p className="font-fraunces font-black italic text-[32px] text-white">
               Todo al día
             </p>
             <p className="font-outfit text-[14px] text-[#6E6E73] mt-2">

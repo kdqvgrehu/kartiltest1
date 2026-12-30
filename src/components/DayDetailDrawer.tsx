@@ -50,7 +50,7 @@ export function DayDetailDrawer({
           <div>
             <h2
               id="day-drawer-title"
-              className="font-fraunces font-bold italic text-[28px] leading-tight text-[#74E300]"
+              className="font-fraunces font-black italic text-[28px] leading-tight text-[#74E300]"
             >
               {toEditorialTitle(dayLabel)}
             </h2>
@@ -71,7 +71,7 @@ export function DayDetailDrawer({
         <div className="overflow-y-auto flex-1 px-4 py-2">
           {entries.length === 0 ? (
             <div className="py-12 text-center">
-              <p className="font-fraunces font-bold italic text-2xl text-[#F5F5F2]">
+              <p className="font-fraunces font-black italic text-2xl text-[#F5F5F2]">
                 Día vacío
               </p>
               <p className="font-outfit text-sm text-[#8E8E93] mt-1.5">

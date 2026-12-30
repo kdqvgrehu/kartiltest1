@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Barlow Condensed", sans-serif;
+  --font-display: "Anton", sans-serif;
   --font-fraunces: "Fraunces", serif;
-  --font-sans: "Outfit", sans-serif;
+  --font-sans: "Fraunces", serif;
 
   /* 3 signature fluorescent primaries on pure black OLED canvas */
   --color-kartil-pink: #F01E72;       /* H:336° S:88% L:53% */
@@ -14,7 +14,7 @@
   /* Supporting secondary palette derived mathematically from the 3 primaries */
   --color-kartil-orange: #F06424;     /* H:19°  S:87% L:54% — midpoint Pink↔Yellow */
   --color-kartil-red: #E02438;        /* H:354° S:75% L:51% — +18° analogous from Pink */
-  --color-kartil-blue: #3B66B8;       /* H:219° S:51% L:48% — moderate complement axis of Yellow */
+  --color-kartil-blue: #0000FF;       /* Pure electric blue */
   --color-kartil-sky: #38B6DB;        /* H:194° S:69% L:54% — triad-split Pink / Lime↔Blue */
 
   --color-kartil-canvas: #000000;
@@ -28,6 +28,7 @@
     background-color: #000000;
     color: #F5F5F2;
     font-family: var(--font-sans);
+    font-weight: 300;
     overflow-x: hidden;
   }
 
@@ -40,18 +41,20 @@
   }
 }
 
-/* Titles only: Barlow Condensed Black (900) */
+/* Display numbers: Anton (native single weight 400) */
 .font-display {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
 }
 
-/* Titles only: Fraunces editorial serif */
+/* Titles only: Fraunces editorial serif (always Black/Heavy 900 italic) */
 .font-fraunces {
   font-family: var(--font-fraunces);
+  font-weight: 900;
+  font-style: italic;
 }
 
-/* Body & UI copy: Outfit */
+/* Body & UI copy: Fraunces serif (light/normal via body + utilities) */
 .font-outfit {
   font-family: var(--font-sans);
 }

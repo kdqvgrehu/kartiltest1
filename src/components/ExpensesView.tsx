@@ -75,10 +75,10 @@ export function ExpensesView({
     <div className="animate-kartil-in pb-10">
       {/* FRANJA 1: Bold deformed poster slab band */}
       <section className="w-full grid grid-cols-12 items-stretch">
-        <div className="col-span-7 bg-[#F5DC00] flex items-center justify-center px-2 py-1.5 h-[78px] overflow-hidden">
+        <div className="col-span-7 bg-[#E02438] flex items-center justify-center px-2 py-1.5 h-[78px] overflow-hidden">
           <PosterWordmark
             text="GASTOS"
-            fill="#F01E72"
+            fill="#FFFFFF"
             gap={3}
             widthScale={[1.04, 1.0, 0.9, 0.84, 0.98, 0.92]}
             rhythm={[1.02, 0.95, 1.04, 0.96, 1.0, 0.94]}
@@ -86,47 +86,41 @@ export function ExpensesView({
           />
         </div>
 
-        <div className="col-span-5 bg-[#F01E72] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
+        <div className="col-span-5 bg-[#F5DC00] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
           <div className="w-full h-[50px]">
             <PosterWordmark
               text={totalSpent.toFixed(0)}
-              fill="#F5DC00"
+              fill="#E02438"
               gap={4}
               stretch={totalSpent.toFixed(0).length >= 2}
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-bold italic text-[11px] leading-none text-[#F5DC00] tabular-nums">
+          <span className="font-fraunces font-black italic text-[11px] leading-none text-[#E02438] tabular-nums">
             .{totalSpent.toFixed(2).split('.')[1]} total
           </span>
         </div>
       </section>
 
-      {/* FRANJA 2: Slim lime subtitle strip */}
-      <section className="w-full bg-[#74E300] text-[#B5004C] px-4 py-1.5">
-        <p className="font-fraunces font-bold italic text-[16px] leading-none">
+      {/* FRANJA 2: Slim celeste subtitle strip */}
+      <section className="w-full bg-[#38B6DB] text-black px-4 py-1.5">
+        <p className="font-fraunces font-black italic text-[16px] leading-none">
           Control semanal
         </p>
       </section>
 
       {/* Open category summary */}
       <section className="px-4 pt-5 pb-4 grid grid-cols-4 gap-2">
-        {EXPENSE_CATEGORIES.map((cat, i) => {
-          const accentColor = ['#74E300', '#F06424', '#38B6DB', '#3B66B8'][i];
-          return (
-            <div key={cat}>
-              <span
-                className="font-outfit text-[11px] font-semibold block truncate"
-                style={{ color: accentColor }}
-              >
-                {cat === 'Comida hecha' ? 'Comida' : cat}
-              </span>
-              <span className="font-display text-[28px] leading-tight text-white tabular-nums">
-                {byCategory[cat].toFixed(0)}
-              </span>
-            </div>
-          );
-        })}
+        {EXPENSE_CATEGORIES.map((cat) => (
+          <div key={cat}>
+            <span className="font-outfit text-[11px] font-semibold block truncate text-[#8E8E93]">
+              {cat === 'Comida hecha' ? 'Comida' : cat}
+            </span>
+            <span className="font-display text-[28px] leading-tight text-white tabular-nums">
+              {byCategory[cat].toFixed(0)}
+            </span>
+          </div>
+        ))}
       </section>
 
       {/* Flush add form band */}
@@ -177,28 +171,39 @@ export function ExpensesView({
 
       {/* Filter links — pure black, zero background fill: active turns bold + colored */}
       <div className="w-full bg-black flex items-stretch overflow-x-auto no-scrollbar h-8 mt-1.5">
-        {(['TODO', ...EXPENSE_CATEGORIES] as const).map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            onClick={() => setFilterCat(cat)}
-            aria-pressed={filterCat === cat}
-            className={`h-full px-3.5 font-outfit text-[12px] whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-              filterCat === cat
-                ? 'text-[#F5DC00] font-bold'
-                : 'text-[#78787C] font-normal hover:text-white'
-            }`}
-          >
-            {cat === 'TODO' ? 'Todo' : cat}
-          </button>
-        ))}
+        {(['TODO', ...EXPENSE_CATEGORIES] as const).map((cat) => {
+          const activeColorMap: Record<ExpenseCategory | 'TODO', string> = {
+            TODO: '#F5DC00',
+            Mercado: '#74E300',
+            'Comida hecha': '#E02438',
+            Abarrotes: '#38B6DB',
+            Otros: '#0000FF',
+          };
+          const isActive = filterCat === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setFilterCat(cat)}
+              aria-pressed={isActive}
+              style={isActive ? { color: activeColorMap[cat] } : undefined}
+              className={`h-full px-3.5 font-outfit text-[12px] whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                isActive
+                  ? 'font-bold'
+                  : 'text-[#78787C] font-normal hover:text-white'
+              }`}
+            >
+              {cat === 'TODO' ? 'Todo' : cat}
+            </button>
+          );
+        })}
       </div>
 
       {/* Pure editorial expense list */}
       <div className="px-4 pt-4">
         {filtered.length === 0 ? (
           <div className="py-12">
-            <p className="font-fraunces font-bold italic text-[32px] text-white">
+            <p className="font-fraunces font-black italic text-[32px] text-white">
               Sin gastos
             </p>
             <p className="font-outfit text-[14px] text-[#6E6E73] mt-2">
@@ -218,7 +223,7 @@ export function ExpensesView({
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-display text-[28px] leading-none text-[#F5DC00] tabular-nums">
+                  <span className="font-display text-[28px] leading-none text-[#F5F5F2] tabular-nums">
                     {item.amount.toFixed(2)}
                   </span>
                   <button

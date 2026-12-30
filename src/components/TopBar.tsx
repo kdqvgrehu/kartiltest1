@@ -41,7 +41,7 @@ export function TopBar({
         <button
           type="button"
           onClick={onNewDish}
-          className="font-outfit font-medium text-[12px] text-[#AEAEB2] hover:text-[#F5DC00] flex items-center gap-1 transition-colors cursor-pointer"
+          className="font-outfit font-medium text-[12px] text-[#AEAEB2] hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" strokeWidth={2.2} />
           <span>Nuevo plato</span>

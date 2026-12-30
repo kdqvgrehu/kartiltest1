@@ -138,17 +138,17 @@ export function ShoppingView({
           />
         </div>
 
-        <div className="col-span-4 bg-[#F5DC00] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
+        <div className="col-span-4 bg-[#38B6DB] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
           <div className="w-full h-[50px]">
             <PosterWordmark
               text={String(totalPending)}
-              fill="#F01E72"
+              fill="#000000"
               gap={4}
               stretch={String(totalPending).length >= 2}
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-bold italic text-[12px] leading-none text-[#F01E72]">
+          <span className="font-fraunces font-black italic text-[12px] leading-none text-black">
             faltan
           </span>
         </div>
@@ -156,7 +156,7 @@ export function ShoppingView({
 
       {/* FRANJA 2: Slim lime week range strip */}
       <section className="w-full bg-[#74E300] text-[#B5004C] px-4 py-1.5">
-        <p className="font-fraunces font-bold italic text-[16px] leading-none tabular-nums">
+        <p className="font-fraunces font-black italic text-[16px] leading-none tabular-nums">
           {weekRangeLabel}
         </p>
       </section>
@@ -173,7 +173,7 @@ export function ShoppingView({
         />
         <button
           type="submit"
-          className="font-outfit font-bold text-[13px] text-[#F5DC00] hover:text-white flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
+          className="font-outfit font-bold text-[13px] text-[#F5F5F2] hover:text-[#AEAEB2] flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
         >
           <span>Añadir</span>
           <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.6} />
@@ -184,18 +184,19 @@ export function ShoppingView({
       <div className="w-full bg-black flex items-stretch justify-between h-8 mt-1.5">
         <div className="flex items-stretch">
           {([
-            ['ALL', 'Todo'],
-            ['PENDING', 'Faltan'],
-            ['DONE', 'Listo'],
-          ] as const).map(([key, label]) => (
+            ['ALL', 'Todo', '#F5DC00'],
+            ['PENDING', 'Faltan', '#E02438'],
+            ['DONE', 'Listo', '#74E300'],
+          ] as const).map(([key, label, activeColor]) => (
             <button
               key={key}
               type="button"
               onClick={() => setFilter(key)}
               aria-pressed={filter === key}
+              style={filter === key ? { color: activeColor } : undefined}
               className={`h-full px-4 font-outfit text-[12px] cursor-pointer transition-colors ${
                 filter === key
-                  ? 'text-[#F5DC00] font-bold'
+                  ? 'font-bold'
                   : 'text-[#78787C] font-normal hover:text-white'
               }`}
             >
@@ -219,8 +220,8 @@ export function ShoppingView({
       <div className="pt-4 space-y-6">
         {visibleManual.length > 0 && (
           <section>
-            <div className="w-full bg-[#F01E72] px-4 py-1.5 mb-4">
-              <h2 className="font-fraunces font-bold italic text-[18px] leading-none text-[#F5DC00]">
+            <div className="w-full bg-[#0000FF] px-4 py-1.5 mb-4">
+              <h2 className="font-fraunces font-black italic text-[18px] leading-none text-[#F5DC00]">
                 Extras
               </h2>
             </div>
@@ -263,7 +264,7 @@ export function ShoppingView({
 
         <section>
           <div className="w-full bg-[#74E300] px-4 py-1.5 mb-4">
-            <h2 className="font-fraunces font-bold italic text-[18px] leading-none text-[#B5004C]">
+            <h2 className="font-fraunces font-black italic text-[18px] leading-none text-[#B5004C]">
               De tu menú semanal
             </h2>
           </div>
@@ -271,7 +272,7 @@ export function ShoppingView({
           <div className="px-4">
             {autoItems.length === 0 ? (
               <div className="py-8">
-                <p className="font-fraunces font-medium text-[26px] leading-tight text-white">
+                <p className="font-fraunces font-black italic text-[26px] leading-tight text-white">
                   Sin ingredientes aún
                 </p>
                 <p className="font-outfit text-[13px] text-[#8E8E93] mt-1.5">
