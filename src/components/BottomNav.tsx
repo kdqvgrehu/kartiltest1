@@ -16,13 +16,14 @@ const NAV_ITEMS: Array<{
   key: TabKey;
   label: string;
   bgColor: string;
+  iconColor: string;
   Icon: typeof Calendar;
 }> = [
-  { key: 'cal', label: 'Calendario', bgColor: '#38B6DB', Icon: Calendar },
-  { key: 'menu', label: 'Menú', bgColor: '#FFFF00', Icon: UtensilsCrossed },
-  { key: 'compras', label: 'Compras', bgColor: '#FF007A', Icon: ShoppingBag },
-  { key: 'pend', label: 'Pendientes', bgColor: '#74E300', Icon: CheckSquare },
-  { key: 'gastos', label: 'Gastos', bgColor: '#E02438', Icon: Wallet },
+  { key: 'cal', label: 'Calendario', bgColor: '#38B6DB', iconColor: '#FFFF00', Icon: Calendar },
+  { key: 'menu', label: 'Menú', bgColor: '#FFFF00', iconColor: '#FF007A', Icon: UtensilsCrossed },
+  { key: 'compras', label: 'Compras', bgColor: '#FF007A', iconColor: '#FFFF00', Icon: ShoppingBag },
+  { key: 'pend', label: 'Pendientes', bgColor: '#74E300', iconColor: '#FF007A', Icon: CheckSquare },
+  { key: 'gastos', label: 'Gastos', bgColor: '#E02438', iconColor: '#FFFF00', Icon: Wallet },
 ];
 
 export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
@@ -38,7 +39,7 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
       >
         <div className="w-full bg-white p-[3px]">
           <div className="grid grid-cols-5 gap-[3px] h-[52px]">
-          {NAV_ITEMS.map(({ key, label, bgColor, Icon }) => {
+          {NAV_ITEMS.map(({ key, label, bgColor, iconColor, Icon }) => {
             const isActive = activeTab === key;
 
             return (
@@ -55,10 +56,38 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
                     : ''
                 }`}
               >
-                <Icon
-                  className="w-[23px] h-[23px]"
-                  strokeWidth={isActive ? 2.75 : 2}
-                />
+                <span
+                  aria-hidden="true"
+                  className="relative inline-flex items-center justify-center w-[24px] h-[24px] -translate-x-[1px] -translate-y-[1px]"
+                >
+                  {/* Solid stepped 3D black extrusion behind the icon */}
+                  <Icon
+                    className="absolute inset-0 w-full h-full text-black"
+                    strokeWidth={isActive ? 4.4 : 3.8}
+                    style={{ transform: 'translate(3px, 3px)' }}
+                  />
+                  <Icon
+                    className="absolute inset-0 w-full h-full text-black"
+                    strokeWidth={isActive ? 4.4 : 3.8}
+                    style={{ transform: 'translate(2px, 2px)' }}
+                  />
+                  <Icon
+                    className="absolute inset-0 w-full h-full text-black"
+                    strokeWidth={isActive ? 4.4 : 3.8}
+                    style={{ transform: 'translate(1px, 1px)' }}
+                  />
+                  {/* Crisp closed black contour */}
+                  <Icon
+                    className="absolute inset-0 w-full h-full text-black"
+                    strokeWidth={isActive ? 4.4 : 3.8}
+                  />
+                  {/* Razor-sharp chicha front face */}
+                  <Icon
+                    className="relative w-full h-full"
+                    style={{ color: iconColor }}
+                    strokeWidth={isActive ? 2.1 : 1.75}
+                  />
+                </span>
               </button>
             );
           })}
