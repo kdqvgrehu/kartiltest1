@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-fraunces: "Fraunces", serif;
+  --font-sans: "Outfit", sans-serif;
+
+  /* 3 signature fluorescent primaries on pure black OLED canvas */
+  --color-kartil-pink: #F01E72;       /* H:336° S:88% L:53% */
+  --color-kartil-pink-deep: #B5004C;  /* High-contrast rose ink on lime */
+  --color-kartil-yellow: #F5DC00;     /* H:54°  S:100% L:48% */
+  --color-kartil-lime: #74E300;       /* H:89°  S:100% L:45% */
+
+  /* Supporting secondary palette derived mathematically from the 3 primaries */
+  --color-kartil-orange: #F06424;     /* H:19°  S:87% L:54% — midpoint Pink↔Yellow */
+  --color-kartil-red: #E02438;        /* H:354° S:75% L:51% — +18° analogous from Pink */
+  --color-kartil-blue: #3B66B8;       /* H:219° S:51% L:48% — moderate complement axis of Yellow */
+  --color-kartil-sky: #38B6DB;        /* H:194° S:69% L:54% — triad-split Pink / Lime↔Blue */
+
+  --color-kartil-canvas: #000000;
+  --color-kartil-ink: #F5F5F2;
+  --color-kartil-muted: #78787D;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #000000;
+    color: #F5F5F2;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Titles only: Barlow Condensed Black (900) */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+
+/* Titles only: Fraunces editorial serif */
+.font-fraunces {
+  font-family: var(--font-fraunces);
+}
+
+/* Body & UI copy: Outfit */
+.font-outfit {
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C2C2E;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #48484A;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes kartil-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-kartil-in {
+  animation: kartil-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kartil-in {
+    animation: none;
+  }
+}
