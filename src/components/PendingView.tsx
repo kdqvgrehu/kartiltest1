@@ -37,10 +37,10 @@ export function PendingView({
     <div className="animate-kartil-in pb-10">
       {/* FRANJA 1: Bold deformed poster slab band */}
       <section className="w-full grid grid-cols-12 items-stretch">
-        <div className="col-span-8 bg-[#74E300] flex items-center justify-center px-2 py-1.5 h-[78px] overflow-hidden">
+        <div className="col-span-8 bg-[#74E300] flex items-center justify-center px-1.5 py-1 h-[70px] overflow-hidden">
           <PosterWordmark
             text="PEND."
-            fill="#F01E72"
+            fill="#FF007A"
             gap={4}
             strokeColor="#000000"
             strokeWidth={7}
@@ -51,8 +51,8 @@ export function PendingView({
           />
         </div>
 
-        <div className="col-span-4 bg-[#E02438] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
-          <div className="w-full h-[50px]">
+        <div className="col-span-4 bg-[#E02438] flex flex-col items-center justify-center px-1.5 py-1 h-[70px] overflow-hidden">
+          <div className="w-full h-[46px]">
             <PosterWordmark
               text={String(pendingCount)}
               fill="#FFFFFF"
@@ -64,15 +64,15 @@ export function PendingView({
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-black italic text-[12px] leading-none text-white chicha-stroke-sm pr-0.5 pb-0.5">
+          <span className="font-fraunces font-black italic text-[13px] leading-none text-white chicha-stroke-sm pr-0.5 mt-0.5">
             activas
           </span>
         </div>
       </section>
 
       {/* FRANJA 2: Slim yellow subtitle strip */}
-      <section className="w-full bg-[#F5DC00] text-[#E02438] px-4 py-1.5">
-        <p className="font-fraunces font-black italic text-[16px] leading-tight chicha-stroke pr-1 pb-0.5">
+      <section className="w-full bg-[#FFFF00] text-[#E02438] px-4 py-0.5">
+        <p className="font-fraunces font-black italic text-[19px] leading-[1.08] chicha-stroke pr-1">
           Preparación y tareas de cocina
         </p>
       </section>

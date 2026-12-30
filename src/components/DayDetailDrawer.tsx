@@ -75,7 +75,7 @@ export function DayDetailDrawer({
                 Día vacío
               </p>
               <p className="font-outfit text-sm text-[#8E8E93] mt-1.5">
-                Usa <strong className="text-[#F5DC00]">+</strong> en el menú para programar comidas.
+                Usa <strong className="text-[#FFFF00]">+</strong> en el menú para programar comidas.
               </p>
             </div>
           ) : (

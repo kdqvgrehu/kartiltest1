@@ -75,7 +75,7 @@ export function ExpensesView({
     <div className="animate-kartil-in pb-10">
       {/* FRANJA 1: Bold deformed poster slab band */}
       <section className="w-full grid grid-cols-12 items-stretch">
-        <div className="col-span-7 bg-[#E02438] flex items-center justify-center px-2 py-1.5 h-[78px] overflow-hidden">
+        <div className="col-span-7 bg-[#E02438] flex items-center justify-center px-1.5 py-1 h-[70px] overflow-hidden">
           <PosterWordmark
             text="GASTOS"
             fill="#FFFFFF"
@@ -89,8 +89,8 @@ export function ExpensesView({
           />
         </div>
 
-        <div className="col-span-5 bg-[#F5DC00] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
-          <div className="w-full h-[50px]">
+        <div className="col-span-5 bg-[#FFFF00] flex flex-col items-center justify-center px-1.5 py-1 h-[70px] overflow-hidden">
+          <div className="w-full h-[46px]">
             <PosterWordmark
               text={totalSpent.toFixed(0)}
               fill="#E02438"
@@ -102,15 +102,15 @@ export function ExpensesView({
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-black italic text-[11px] leading-none text-[#E02438] tabular-nums chicha-stroke-sm pr-0.5 pb-0.5">
+          <span className="font-fraunces font-black italic text-[13px] leading-none text-[#E02438] tabular-nums chicha-stroke-sm pr-0.5 mt-0.5">
             .{totalSpent.toFixed(2).split('.')[1]} total
           </span>
         </div>
       </section>
 
       {/* FRANJA 2: Slim celeste subtitle strip */}
-      <section className="w-full bg-[#38B6DB] text-[#F5DC00] px-4 py-1.5">
-        <p className="font-fraunces font-black italic text-[16px] leading-tight chicha-stroke pr-1 pb-0.5">
+      <section className="w-full bg-[#38B6DB] text-[#FFFF00] px-4 py-0.5">
+        <p className="font-fraunces font-black italic text-[21px] leading-[1.08] chicha-stroke pr-1">
           Control semanal
         </p>
       </section>
@@ -158,7 +158,7 @@ export function ExpensesView({
             onChange={(e) => setAmount(e.target.value)}
             placeholder="Monto"
             aria-label="Monto del gasto"
-            className="w-24 h-9 bg-transparent text-[#F5DC00] placeholder:text-[#8E8E93] focus:outline-none text-[14px] font-bold tabular-nums"
+            className="w-24 h-9 bg-transparent text-[#FFFF00] placeholder:text-[#8E8E93] focus:outline-none text-[14px] font-bold tabular-nums"
           />
           <select
             value={category}
@@ -174,7 +174,7 @@ export function ExpensesView({
           </select>
           <button
             type="submit"
-            className="font-outfit font-bold text-[13px] text-[#F5DC00] hover:text-white flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
+            className="font-outfit font-bold text-[13px] text-[#FFFF00] hover:text-white flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
           >
             <span>Sumar</span>
             <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.6} />
@@ -186,7 +186,7 @@ export function ExpensesView({
       <div className="w-full bg-black flex items-stretch overflow-x-auto no-scrollbar h-8 mt-1.5">
         {(['TODO', ...EXPENSE_CATEGORIES] as const).map((cat) => {
           const activeColorMap: Record<ExpenseCategory | 'TODO', string> = {
-            TODO: '#F5DC00',
+            TODO: '#FFFF00',
             Mercado: '#74E300',
             'Comida hecha': '#E02438',
             Abarrotes: '#38B6DB',

@@ -3,11 +3,12 @@
 @theme {
   --font-fraunces: "Fraunces", serif;
   --font-sans: "Fraunces", serif;
+  --font-grotesk: "Inter Tight", sans-serif;
 
   /* 3 signature fluorescent primaries on pure black OLED canvas */
-  --color-kartil-pink: #F01E72;       /* H:336° S:88% L:53% */
-  --color-kartil-pink-deep: #B5004C;  /* High-contrast rose ink on lime */
-  --color-kartil-yellow: #F5DC00;     /* H:54°  S:100% L:48% */
+  --color-kartil-pink: #FF007A;       /* Bright neon pink */
+  --color-kartil-pink-deep: #FF007A;  /* Bright neon pink (paired with black contour on lime) */
+  --color-kartil-yellow: #FFFF00;     /* Pure fluorescent yellow */
   --color-kartil-lime: #74E300;       /* H:89°  S:100% L:45% */
 
   /* Supporting secondary palette derived mathematically from the 3 primaries */
@@ -63,6 +64,11 @@
 /* Body & UI copy: Fraunces serif (light/normal via body + utilities) */
 .font-outfit {
   font-family: var(--font-sans);
+}
+
+/* Brutalist menu zone: Inter Tight neo-grotesk (inspired by Swiss index references) */
+.font-grotesk {
+  font-family: var(--font-grotesk);
 }
 
 .tabular-nums {

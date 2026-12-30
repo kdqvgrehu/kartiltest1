@@ -46,10 +46,10 @@ export function CalendarView({
     <div className="animate-kartil-in pb-10">
       {/* FRANJA 1: Bold deformed poster slab band */}
       <section className="w-full grid grid-cols-12 items-stretch">
-        <div className="col-span-8 bg-[#0000FF] flex items-center justify-center px-2 py-1.5 h-[78px] overflow-hidden">
+        <div className="col-span-8 bg-[#0000FF] flex items-center justify-center px-1.5 py-1 h-[70px] overflow-hidden">
           <PosterWordmark
             text="CAL."
-            fill="#F5DC00"
+            fill="#FFFF00"
             gap={5}
             strokeColor="#000000"
             strokeWidth={7}
@@ -60,8 +60,8 @@ export function CalendarView({
           />
         </div>
 
-        <div className="col-span-4 bg-[#F5DC00] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
-          <div className="w-full h-[50px]">
+        <div className="col-span-4 bg-[#FFFF00] flex flex-col items-center justify-center px-1.5 py-1 h-[70px] overflow-hidden">
+          <div className="w-full h-[46px]">
             <PosterWordmark
               text={String(totalWeekDishes)}
               fill="#0000FF"
@@ -73,23 +73,23 @@ export function CalendarView({
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-black italic text-[11px] leading-none text-[#0000FF] chicha-stroke-sm pr-0.5 pb-0.5">
+          <span className="font-fraunces font-black italic text-[13px] leading-none text-[#0000FF] chicha-stroke-sm pr-0.5 mt-0.5">
             en semana
           </span>
         </div>
       </section>
 
       {/* FRANJA 2: Slim lime week range strip */}
-      <section className="w-full bg-[#74E300] text-[#B5004C] px-4 py-1.5 flex items-center justify-between">
-        <span className="font-fraunces font-black italic text-[16px] leading-tight tabular-nums chicha-stroke pr-1 pb-0.5">
+      <section className="w-full bg-[#74E300] text-[#FF007A] px-4 py-0.5 flex items-center justify-between">
+        <span className="font-fraunces font-black italic text-[20px] leading-[1.08] tabular-nums chicha-stroke pr-1">
           {weekRangeLabel}
         </span>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => onChangeWeek(-1)}
             aria-label="Semana anterior"
-            className="w-8 h-8 flex items-center justify-center hover:opacity-65 cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center text-black hover:opacity-65 cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" strokeWidth={2.8} />
           </button>
@@ -97,7 +97,7 @@ export function CalendarView({
             type="button"
             onClick={() => onChangeWeek(1)}
             aria-label="Semana siguiente"
-            className="w-8 h-8 flex items-center justify-center hover:opacity-65 cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center text-black hover:opacity-65 cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" strokeWidth={2.8} />
           </button>
@@ -128,7 +128,7 @@ export function CalendarView({
                 <h2
                   className={`font-fraunces font-black italic text-[22px] leading-none ${
                     isSelected
-                      ? 'text-[#F01E72]'
+                      ? 'text-[#FF007A]'
                       : entries.length > 0
                         ? 'text-[#74E300]'
                         : 'text-[#F5F5F2]'

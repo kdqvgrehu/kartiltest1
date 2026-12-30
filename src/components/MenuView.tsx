@@ -29,16 +29,6 @@ interface MenuViewProps {
 
 const LOWERCASE_WORDS = new Set(['a', 'al', 'con', 'de', 'del', 'en', 'la', 'las', 'lo', 'los', 'y']);
 
-const CATEGORY_ACTIVE_COLOR: Record<CategoryKey, string> = {
-  TODO: '#F5DC00',
-  POLLO: '#74E300',
-  CERDO: '#F01E72',
-  RES: '#E02438',
-  PESCADO: '#38B6DB',
-  HUEVO: '#F5DC00',
-  EMBUTIDO: '#0000FF',
-};
-
 function toEditorialTitle(str: string): string {
   return str
     .toLowerCase()
@@ -119,10 +109,10 @@ export function MenuView({
     <div className="animate-kartil-in pb-10">
       {/* FRANJA 1: Bold compact poster slab — leaves generous room for dishes */}
       <section className="w-full grid grid-cols-12 items-stretch">
-        <div className="col-span-8 bg-[#F5DC00] flex items-center justify-center px-2 py-1.5 h-[78px] overflow-hidden">
+        <div className="col-span-8 bg-[#FFFF00] flex items-center justify-center px-1.5 py-1 h-[70px] overflow-hidden">
           <PosterWordmark
             text="MENÚ"
-            fill="#F01E72"
+            fill="#FF007A"
             gap={4}
             strokeColor="#000000"
             strokeWidth={7}
@@ -133,11 +123,11 @@ export function MenuView({
           />
         </div>
 
-        <div className="col-span-4 bg-[#F01E72] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
-          <div className="w-full h-[50px]">
+        <div className="col-span-4 bg-[#FF007A] flex flex-col items-center justify-center px-1.5 py-1 h-[70px] overflow-hidden">
+          <div className="w-full h-[46px]">
             <PosterWordmark
               text={String(dishes.length)}
-              fill="#F5DC00"
+              fill="#FFFF00"
               gap={5}
               strokeColor="#000000"
               strokeWidth={7}
@@ -147,7 +137,7 @@ export function MenuView({
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-black italic text-[12px] leading-none text-[#F5DC00] chicha-stroke-sm pr-0.5 pb-0.5">
+          <span className="font-fraunces font-black italic text-[13px] leading-none text-[#FFFF00] chicha-stroke-sm pr-0.5 mt-0.5">
             platos
           </span>
         </div>
@@ -158,22 +148,16 @@ export function MenuView({
         <button
           type="button"
           onClick={onOpenDayDetail}
-          className="w-full px-4 py-1.5 text-left flex items-center justify-between gap-3 cursor-pointer group"
+          className="w-full px-4 py-0.5 text-left flex items-center justify-between gap-3 cursor-pointer group"
         >
-          <div className="min-w-0 flex items-baseline gap-2.5">
-            <h2 className="font-fraunces font-black italic text-[22px] leading-tight tracking-[-0.02em] text-[#B5004C] chicha-stroke truncate pr-1 pb-0.5">
-              {toEditorialTitle(selectedDayLabel)}
-            </h2>
-            <span className="font-outfit font-bold text-[10px] uppercase tracking-[0.04em] text-[#9E0042] flex items-center gap-0.5 shrink-0 group-hover:translate-x-0.5 transition-transform">
-              <span>{selectedDayEntries.length === 0 ? 'Vacío' : 'Ver'}</span>
-              <ArrowRight className="w-3 h-3" strokeWidth={2.8} />
-            </span>
-          </div>
+          <h2 className="min-w-0 font-fraunces font-black italic text-[25px] leading-[1.08] tracking-[-0.02em] text-[#FF007A] chicha-stroke truncate pr-1">
+            {toEditorialTitle(selectedDayLabel)}
+          </h2>
 
-          <div className="h-[34px] min-w-[26px] shrink-0">
+          <div className="h-[28px] min-w-[24px] shrink-0">
             <PosterWordmark
               text={String(selectedDayEntries.length)}
-              fill="#B5004C"
+              fill="#FF007A"
               gap={3}
               strokeColor="#000000"
               strokeWidth={6}
@@ -186,19 +170,19 @@ export function MenuView({
         </button>
       </section>
 
-      {/* FRANJA 3: Week selector with full-bleed slim yellow band on "Semana" */}
+      {/* FRANJA 3: Week selector with full-bleed slim blue band on "Semana" */}
       <section aria-label="Selector de semana" className="w-full bg-black">
-        <div className="w-full bg-[#0000FF] text-[#F5DC00] px-4 py-1 flex items-center justify-between">
-          <span className="font-fraunces font-black italic text-[14px] leading-tight tabular-nums chicha-stroke-sm pr-0.5 pb-0.5">
-            Semana, {weekRangeLabel}
+        <div className="w-full bg-[#0000FF] text-[#FFFF00] px-4 py-0.5 flex items-center justify-between">
+          <span className="font-fraunces font-black italic text-[17px] leading-[1.08] tabular-nums chicha-stroke-sm pr-1">
+            {weekRangeLabel}
           </span>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             <button
               type="button"
               onClick={() => onChangeWeek(-1)}
               aria-label="Semana anterior"
-              className="w-6 h-6 flex items-center justify-center text-[#F5DC00] hover:text-white cursor-pointer transition-colors"
+              className="w-6 h-6 flex items-center justify-center text-[#FFFF00] hover:text-white cursor-pointer transition-colors"
             >
               <ChevronLeft className="w-4 h-4" strokeWidth={2.8} />
             </button>
@@ -206,7 +190,7 @@ export function MenuView({
               type="button"
               onClick={() => onChangeWeek(1)}
               aria-label="Semana siguiente"
-              className="w-6 h-6 flex items-center justify-center text-[#F5DC00] hover:text-white cursor-pointer transition-colors"
+              className="w-6 h-6 flex items-center justify-center text-[#FFFF00] hover:text-white cursor-pointer transition-colors"
             >
               <ChevronRight className="w-4 h-4" strokeWidth={2.8} />
             </button>
@@ -260,23 +244,23 @@ export function MenuView({
         </div>
       </section>
 
-      {/* Compact flush search strip */}
-      <section className="w-full bg-[#141416] mt-1.5">
+      {/* FLAT MINIMALIST BRUTALIST SEARCH — Inter Tight neo-grotesk */}
+      <section className="w-full bg-black border-y border-white/80 mt-2 font-grotesk">
         <div className="flex items-center h-9 px-4">
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Buscar plato o ingrediente..."
-            aria-label="Buscar plato o ingrediente"
-            className="w-full h-full bg-transparent font-outfit font-medium text-white placeholder:text-[#8E8E93] text-[13px] caret-white focus:outline-none"
+            placeholder="BUSCAR PLATO..."
+            aria-label="Buscar plato"
+            className="w-full h-full bg-transparent font-medium text-white placeholder:text-white/40 text-[12px] tracking-[0.04em] uppercase caret-white focus:outline-none rounded-none"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Limpiar búsqueda"
-              className="w-6 h-6 flex items-center justify-center text-[#AEAEB2] hover:text-white cursor-pointer shrink-0"
+              className="w-7 h-7 flex items-center justify-center text-white hover:bg-white hover:text-black cursor-pointer shrink-0 transition-colors"
             >
               <X className="w-3.5 h-3.5" strokeWidth={2.4} />
             </button>
@@ -284,47 +268,45 @@ export function MenuView({
         </div>
       </section>
 
-      {/* FILTERS — Pure black, zero background fill: active state simply turns bold + chromatic */}
-      <section className="mt-1.5" aria-label="Filtros de menú">
+      {/* FLAT MINIMALIST BRUTALIST FILTERS — zero vertical lines, pure bold white active text */}
+      <section aria-label="Filtros de menú" className="font-grotesk">
         {/* Row 1: Proteínas */}
-        <div className="w-full bg-black flex items-stretch overflow-x-auto no-scrollbar h-8">
+        <div className="w-full bg-black border-b border-white/80 flex items-stretch overflow-x-auto no-scrollbar px-2 h-8">
           {CATEGORY_LIST.map((cat) => {
             const isActive = activeCategory === cat;
-            const label = cat === 'TODO' ? 'Todo' : toEditorialTitle(cat);
             return (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
                 aria-pressed={isActive}
-                style={isActive ? { color: CATEGORY_ACTIVE_COLOR[cat] } : undefined}
-                className={`h-full px-3.5 font-outfit text-[12px] tracking-[0.01em] whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`h-full px-2.5 text-[11px] uppercase tracking-[0.04em] whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   isActive
-                    ? 'font-bold'
-                    : 'text-[#78787C] font-normal hover:text-white'
+                    ? 'text-white font-extrabold'
+                    : 'text-white/40 font-normal hover:text-white/75'
                 }`}
               >
-                {label}
+                {cat}
               </button>
             );
           })}
         </div>
 
         {/* Row 2: Live count + Modalidad (Hacer / Comprar) */}
-        <div className="w-full bg-black flex items-stretch justify-between h-7">
-          <span className="px-4 flex items-center font-outfit font-medium text-[11px] text-[#78787C] tabular-nums">
-            {filteredDishes.length} {filteredDishes.length === 1 ? 'resultado' : 'resultados'}
+        <div className="w-full bg-black border-b border-white/80 flex items-stretch justify-between h-8">
+          <span className="px-4 flex items-center font-semibold text-[10px] uppercase tracking-[0.08em] text-white/55 tabular-nums">
+            {String(filteredDishes.length).padStart(2, '0')} {filteredDishes.length === 1 ? 'PLATO' : 'PLATOS'}
           </span>
 
-          <div className="flex items-stretch shrink-0">
+          <div className="flex items-stretch shrink-0 pr-2">
             <button
               type="button"
               onClick={() => toggleMode('HACER')}
               aria-pressed={activeMode === 'HACER'}
-              className={`h-full px-4 font-outfit text-[12px] transition-colors cursor-pointer ${
+              className={`h-full px-2.5 text-[10px] uppercase tracking-[0.06em] cursor-pointer transition-colors ${
                 activeMode === 'HACER'
-                  ? 'text-[#F01E72] font-bold'
-                  : 'text-[#78787C] font-normal hover:text-white'
+                  ? 'text-white font-extrabold'
+                  : 'text-white/40 font-normal hover:text-white/75'
               }`}
             >
               Hacer
@@ -333,10 +315,10 @@ export function MenuView({
               type="button"
               onClick={() => toggleMode('COMPRAR')}
               aria-pressed={activeMode === 'COMPRAR'}
-              className={`h-full px-4 font-outfit text-[12px] transition-colors cursor-pointer ${
+              className={`h-full px-2.5 text-[10px] uppercase tracking-[0.06em] cursor-pointer transition-colors ${
                 activeMode === 'COMPRAR'
-                  ? 'text-[#74E300] font-bold'
-                  : 'text-[#78787C] font-normal hover:text-white'
+                  ? 'text-white font-extrabold'
+                  : 'text-white/40 font-normal hover:text-white/75'
               }`}
             >
               Comprar
@@ -345,14 +327,11 @@ export function MenuView({
         </div>
       </section>
 
-      {/* HARMONIOUS MINIMALIST DISH LIST:
-          - Zero containers, zero lines, pure breathing room
-          - Comma-separated labels (Pollo, Hacer, Comprar)
-          - Clean word actions: Editar / Comprar */}
-      <section className="px-4 pt-3.5" aria-label="Lista de platos">
+      {/* FLAT SWISS BRUTALIST INDEX LIST — 01/02/03 + bold uppercase title + stacked micro metadata */}
+      <section aria-label="Lista de platos" className="font-grotesk">
         {filteredDishes.length === 0 ? (
-          <div className="py-14">
-            <p className="font-fraunces font-black italic text-[26px] text-white">
+          <div className="px-4 py-14 border-b border-white/80">
+            <p className="font-extrabold text-[26px] leading-none tracking-[-0.03em] uppercase text-white">
               Sin resultados
             </p>
             <button
@@ -362,67 +341,65 @@ export function MenuView({
                 setActiveCategory('TODO');
                 setActiveMode(null);
               }}
-              className="mt-3 font-outfit font-semibold text-[13px] text-[#F5DC00] flex items-center gap-1 cursor-pointer"
+              className="mt-4 px-3.5 py-2 bg-white text-black border border-white font-bold text-[10px] uppercase tracking-[0.06em] flex items-center gap-1.5 cursor-pointer hover:bg-black hover:text-white transition-colors"
             >
               <span>Mostrar todo</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.4} />
             </button>
           </div>
         ) : (
-          <ul className="flex flex-col gap-4">
-            {filteredDishes.map((dish) => {
+          <ul className="flex flex-col divide-y divide-white/80 border-b border-white/80">
+            {filteredDishes.map((dish, idx) => {
               const addedCount = dishCountsOnDay[dish.id] || 0;
               const isJustAdded = justAddedId === dish.id;
+              const indexLabel = String(idx + 1).padStart(2, '0');
 
               return (
                 <li
                   key={dish.id}
-                  className="flex items-center justify-between gap-3"
+                  className="px-4 py-3.5 bg-black flex items-center justify-between gap-3"
                 >
                   <button
                     type="button"
                     onClick={() => onEditDish(dish)}
-                    className="min-w-0 flex-1 text-left cursor-pointer group"
+                    className="min-w-0 flex-1 flex items-center gap-3 text-left cursor-pointer group"
+                    aria-label={`Editar ${dish.name}`}
                   >
-                    <h3 className="font-outfit font-normal text-[18px] leading-[1.2] tracking-[-0.01em] text-[#F5F5F2] group-hover:text-white transition-colors truncate">
-                      {toEditorialTitle(dish.name)}
-                    </h3>
-                    <div className="flex items-center flex-wrap font-outfit text-[11px] text-[#8E8E93] mt-0.5 tabular-nums">
-                      <span>
-                        {[
-                          CATEGORY_LABEL[dish.category],
-                          ...dish.modes.map((m) => (m === 'HACER' ? 'Hacer' : 'Comprar')),
-                        ].join(', ')}
-                      </span>
+                    <span className="text-[17px] leading-none font-normal text-white/85 tabular-nums w-6 shrink-0">
+                      {indexLabel}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-extrabold text-[19px] leading-[1.02] tracking-[-0.03em] uppercase text-white group-hover:text-white/75 transition-colors">
+                        {dish.name}
+                      </h3>
                       {addedCount > 0 && (
-                        <span className="text-[#F5F5F2] font-semibold">
-                          , {addedCount} hoy
+                        <span className="inline-block mt-1 px-1 py-0 bg-white text-black text-[9px] font-bold uppercase tracking-[0.05em] leading-[1.35]">
+                          {addedCount} hoy
                         </span>
                       )}
                     </div>
                   </button>
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => onEditDish(dish)}
-                      className="font-outfit text-[11px] font-medium text-[#8E8E93] hover:text-white transition-colors cursor-pointer py-1"
-                    >
-                      Editar
-                    </button>
-
+                  {/* Right-aligned stacked micro metadata + direct action */}
+                  <div className="flex flex-col items-end text-right shrink-0 gap-0.5">
+                    <span className="text-[9px] font-bold leading-[1.2] tracking-[0.05em] uppercase text-white/55">
+                      {CATEGORY_LABEL[dish.category]}
+                    </span>
+                    <span className="text-[9px] font-bold leading-[1.2] tracking-[0.05em] uppercase text-white/55">
+                      {dish.modes.join(' / ')}
+                    </span>
                     <button
                       type="button"
                       onClick={() => handleAdd(dish.id)}
-                      className={`font-outfit text-[11px] font-bold transition-colors cursor-pointer py-1 flex items-center gap-1 ${
+                      className={`mt-1 text-[9px] font-extrabold leading-none tracking-[0.06em] uppercase cursor-pointer transition-colors flex items-center gap-0.5 ${
                         isJustAdded
-                          ? 'text-white'
-                          : 'text-[#F5F5F2] hover:text-[#AEAEB2]'
+                          ? 'bg-white text-black px-1.5 py-0.5'
+                          : 'text-white underline underline-offset-2 hover:text-white/70'
                       }`}
                     >
                       {isJustAdded ? (
                         <>
-                          <Check className="w-3.5 h-3.5" strokeWidth={2.8} />
+                          <Check className="w-2.5 h-2.5" strokeWidth={3} />
                           <span>Listo</span>
                         </>
                       ) : (

@@ -146,7 +146,7 @@ export function DishModal({ isOpen, dish, onClose, onSave, onDelete }: DishModal
                     onClick={() => setCategory(cat)}
                     className={`relative pb-1 text-[13px] cursor-pointer transition-colors ${
                       active
-                        ? 'font-bold text-[#F5DC00]'
+                        ? 'font-bold text-[#FFFF00]'
                         : 'font-medium text-[#8E8E93] hover:text-white'
                     }`}
                   >
@@ -154,7 +154,7 @@ export function DishModal({ isOpen, dish, onClose, onSave, onDelete }: DishModal
                     {active && (
                       <span
                         aria-hidden="true"
-                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F5DC00]"
+                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FFFF00]"
                       />
                     )}
                   </button>
@@ -170,7 +170,7 @@ export function DishModal({ isOpen, dish, onClose, onSave, onDelete }: DishModal
             <div className="flex items-center gap-6">
               {(['HACER', 'COMPRAR'] as PrepMode[]).map((mode) => {
                 const active = modes.includes(mode);
-                const activeColor = mode === 'HACER' ? 'text-[#F01E72]' : 'text-[#74E300]';
+                const activeColor = mode === 'HACER' ? 'text-[#FF007A]' : 'text-[#74E300]';
                 return (
                   <button
                     key={mode}
@@ -258,7 +258,7 @@ export function DishModal({ isOpen, dish, onClose, onSave, onDelete }: DishModal
               </button>
               <button
                 type="submit"
-                className="h-10 px-6 bg-[#F5DC00] text-black hover:bg-[#ffe933] text-xs font-bold uppercase tracking-[0.04em] cursor-pointer transition-colors"
+                className="h-10 px-6 bg-[#FFFF00] text-black hover:bg-[#e6e600] text-xs font-bold uppercase tracking-[0.04em] cursor-pointer transition-colors"
               >
                 Guardar
               </button>

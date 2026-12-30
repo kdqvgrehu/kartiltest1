@@ -74,12 +74,8 @@ export function getWeekDays(weekOffset: number): WeekDayInfo[] {
 }
 
 export function formatWeekRangeLabel(weekOffset: number): string {
-  const days = getWeekDays(weekOffset);
-  const first = days[0];
-  const last = days[6];
   const weekNum = weekOffset + 1;
-  const weekLabel = weekNum >= 1 ? `S${weekNum}` : `S${weekNum}`;
-  return `${first.dayNumber} ${first.monthShort} — ${last.dayNumber} ${last.monthShort}, ${weekLabel}`;
+  return `Semana ${weekNum}`;
 }
 
 export function formatSelectedDayBanner(dateKey: string): string {

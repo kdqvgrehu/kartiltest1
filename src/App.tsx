@@ -24,7 +24,7 @@ import {
 } from './types';
 import { DEFAULT_SELECTED_DATE, getWeekDays } from './utils/dates';
 
-const STORAGE_KEY = 'kartil_menu_state_v1';
+const STORAGE_KEY = 'kartil_menu_state_v2';
 
 interface PersistedState {
   dishes: Dish[];
@@ -100,44 +100,11 @@ export default function App() {
     return map;
   }, [state.dishes]);
 
-  const weekShoppingCount = useMemo(() => {
-    const days = getWeekDays(weekOffset);
-    const ingredientKeys = new Set<string>();
-    for (const day of days) {
-      const entries = state.mealPlan[day.dateKey] ?? [];
-      for (const entry of entries) {
-        const dish = dishesById[entry.dishId];
-        if (!dish) continue;
-        if (dish.ingredients.length > 0) {
-          for (const ing of dish.ingredients) {
-            const norm = ing.trim().toLowerCase();
-            if (norm) ingredientKeys.add(`ing:${norm}`);
-          }
-        } else if (dish.modes.includes('COMPRAR')) {
-          ingredientKeys.add(`dish:${dish.id}`);
-        }
-      }
-    }
-    const checkedSet = new Set(state.checkedAutoKeys);
-    let pending = 0;
-    for (const key of ingredientKeys) {
-      if (!checkedSet.has(key)) pending += 1;
-    }
-    pending += state.manualShopping.filter((i) => !i.checked).length;
-    return pending;
-  }, [state.mealPlan, state.checkedAutoKeys, state.manualShopping, dishesById, weekOffset]);
-
-  const pendingTasksCount = useMemo(
-    () => state.tasks.filter((t) => !t.done).length,
-    [state.tasks]
-  );
-
   // Handlers
   const handleChangeWeek = (delta: number) => {
     setWeekOffset((prev) => {
       const next = prev + delta;
       const days = getWeekDays(next);
-      // Keep selected day aligned to same weekday index
       const prevDays = getWeekDays(prev);
       const prevIndex = prevDays.findIndex((d) => d.dateKey === selectedDateKey);
       const safeIndex = prevIndex >= 0 ? prevIndex : 1;
@@ -322,16 +289,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#070708] text-[#F5F5F2] flex justify-center">
       <div className="w-full max-w-[390px] min-h-screen md:min-h-[844px] flex flex-col bg-black md:border-x md:border-white/10 pb-[84px] relative">
-        <TopBar
-          activeTab={activeTab}
-          shoppingCount={weekShoppingCount}
-          onGoHome={() => setActiveTab('menu')}
-          onOpenShopping={() => setActiveTab('compras')}
-          onNewDish={() => {
-            setEditingDish(null);
-            setIsDishModalOpen(true);
-          }}
-        />
+        <TopBar onGoHome={() => setActiveTab('menu')} />
 
         <main className="flex-1">
           {activeTab === 'menu' && (
@@ -403,14 +361,7 @@ export default function App() {
           )}
         </main>
 
-        <BottomNav
-          activeTab={activeTab}
-          onSelectTab={setActiveTab}
-          counts={{
-            compras: weekShoppingCount,
-            pend: pendingTasksCount,
-          }}
-        />
+        <BottomNav activeTab={activeTab} onSelectTab={setActiveTab} />
       </div>
 
       <DishModal

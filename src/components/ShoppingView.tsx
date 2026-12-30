@@ -127,10 +127,10 @@ export function ShoppingView({
     <div className="animate-kartil-in pb-10">
       {/* FRANJA 1: Bold ultra-condensed poster slab band */}
       <section className="w-full grid grid-cols-12 items-stretch">
-        <div className="col-span-8 bg-[#F01E72] flex items-center justify-center px-2 py-1.5 h-[78px] overflow-hidden">
+        <div className="col-span-8 bg-[#FF007A] flex items-center justify-center px-1.5 py-1 h-[70px] overflow-hidden">
           <PosterWordmark
             text="COMPRAS"
-            fill="#F5DC00"
+            fill="#FFFF00"
             gap={4}
             strokeColor="#000000"
             strokeWidth={7}
@@ -141,11 +141,11 @@ export function ShoppingView({
           />
         </div>
 
-        <div className="col-span-4 bg-[#38B6DB] flex flex-col items-center justify-between px-2 py-1.5 h-[78px] overflow-hidden">
-          <div className="w-full h-[50px]">
+        <div className="col-span-4 bg-[#38B6DB] flex flex-col items-center justify-center px-1.5 py-1 h-[70px] overflow-hidden">
+          <div className="w-full h-[46px]">
             <PosterWordmark
               text={String(totalPending)}
-              fill="#F5DC00"
+              fill="#FFFF00"
               gap={5}
               strokeColor="#000000"
               strokeWidth={7}
@@ -154,15 +154,15 @@ export function ShoppingView({
               ariaHidden
             />
           </div>
-          <span className="font-fraunces font-black italic text-[12px] leading-none text-[#F5DC00] chicha-stroke-sm pr-0.5 pb-0.5">
+          <span className="font-fraunces font-black italic text-[13px] leading-none text-[#FFFF00] chicha-stroke-sm pr-0.5 mt-0.5">
             faltan
           </span>
         </div>
       </section>
 
       {/* FRANJA 2: Slim lime week range strip */}
-      <section className="w-full bg-[#74E300] text-[#B5004C] px-4 py-1.5">
-        <p className="font-fraunces font-black italic text-[16px] leading-tight tabular-nums chicha-stroke pr-1 pb-0.5">
+      <section className="w-full bg-[#74E300] text-[#FF007A] px-4 py-0.5">
+        <p className="font-fraunces font-black italic text-[20px] leading-[1.08] tabular-nums chicha-stroke pr-1">
           {weekRangeLabel}
         </p>
       </section>
@@ -190,7 +190,7 @@ export function ShoppingView({
       <div className="w-full bg-black flex items-stretch justify-between h-8 mt-1.5">
         <div className="flex items-stretch">
           {([
-            ['ALL', 'Todo', '#F5DC00'],
+            ['ALL', 'Todo', '#FFFF00'],
             ['PENDING', 'Faltan', '#E02438'],
             ['DONE', 'Listo', '#74E300'],
           ] as const).map(([key, label, activeColor]) => (
@@ -226,8 +226,8 @@ export function ShoppingView({
       <div className="pt-4 space-y-6">
         {visibleManual.length > 0 && (
           <section>
-            <div className="w-full bg-[#0000FF] px-4 py-1.5 mb-4">
-              <h2 className="font-fraunces font-black italic text-[18px] leading-tight text-[#F5DC00] chicha-stroke pr-1 pb-0.5">
+            <div className="w-full bg-[#0000FF] px-4 py-0.5 mb-3">
+              <h2 className="font-fraunces font-black italic text-[22px] leading-[1.08] text-[#FFFF00] chicha-stroke pr-1">
                 Extras
               </h2>
             </div>
@@ -269,8 +269,8 @@ export function ShoppingView({
         )}
 
         <section>
-          <div className="w-full bg-[#74E300] px-4 py-1.5 mb-4">
-            <h2 className="font-fraunces font-black italic text-[18px] leading-tight text-[#B5004C] chicha-stroke pr-1 pb-0.5">
+          <div className="w-full bg-[#74E300] px-4 py-0.5 mb-3">
+            <h2 className="font-fraunces font-black italic text-[22px] leading-[1.08] text-[#FF007A] chicha-stroke pr-1">
               De tu menú semanal
             </h2>
           </div>
@@ -315,7 +315,7 @@ export function ShoppingView({
                           >
                             {item.label}
                             {item.count > 1 && (
-                              <span className="ml-2 text-[12px] font-semibold text-[#F5DC00] tabular-nums">
+                              <span className="ml-2 text-[12px] font-semibold text-[#FFFF00] tabular-nums">
                                 ×{item.count}
                               </span>
                             )}
