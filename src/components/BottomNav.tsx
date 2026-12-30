@@ -31,12 +31,13 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
       aria-label="Navegación principal"
       className="fixed bottom-0 left-0 right-0 z-40 flex justify-center pointer-events-none"
     >
-      {/* White wheatpasted poster wall backing separating all 5 mini-afiches */}
+      {/* Keep safe-area bottom strictly black; white 3px frame tightly hugs only the 5 mini-afiches */}
       <div
-        className="pointer-events-auto w-full max-w-[390px] bg-white p-[3px]"
-        style={{ paddingBottom: 'max(3px, env(safe-area-inset-bottom))' }}
+        className="pointer-events-auto w-full max-w-[390px] bg-black"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <div className="grid grid-cols-5 gap-[3px] h-[52px]">
+        <div className="w-full bg-white p-[3px]">
+          <div className="grid grid-cols-5 gap-[3px] h-[52px]">
           {NAV_ITEMS.map(({ key, label, bgColor, Icon }) => {
             const isActive = activeTab === key;
 
@@ -61,6 +62,7 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
               </button>
             );
           })}
+          </div>
         </div>
       </div>
     </nav>
