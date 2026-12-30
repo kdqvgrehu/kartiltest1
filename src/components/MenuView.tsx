@@ -330,7 +330,7 @@ export function MenuView({
       {/* FLAT SWISS BRUTALIST INDEX LIST — 01/02/03 + bold uppercase title + stacked micro metadata */}
       <section aria-label="Lista de platos" className="font-grotesk">
         {filteredDishes.length === 0 ? (
-          <div className="px-4 py-14 border-b border-white/80">
+          <div className="px-4 py-14">
             <p className="font-extrabold text-[26px] leading-none tracking-[-0.03em] uppercase text-white">
               Sin resultados
             </p>
@@ -348,7 +348,7 @@ export function MenuView({
             </button>
           </div>
         ) : (
-          <ul className="flex flex-col divide-y divide-white/80 border-b border-white/80">
+          <ul className="flex flex-col pt-1">
             {filteredDishes.map((dish, idx) => {
               const addedCount = dishCountsOnDay[dish.id] || 0;
               const isJustAdded = justAddedId === dish.id;
