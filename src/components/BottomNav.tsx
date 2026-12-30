@@ -15,14 +15,14 @@ interface BottomNavProps {
 const NAV_ITEMS: Array<{
   key: TabKey;
   label: string;
-  activeColor: string;
+  bgColor: string;
   Icon: typeof Calendar;
 }> = [
-  { key: 'cal', label: 'Calendario', activeColor: '#38B6DB', Icon: Calendar },
-  { key: 'menu', label: 'Menú', activeColor: '#FFFF00', Icon: UtensilsCrossed },
-  { key: 'compras', label: 'Compras', activeColor: '#FF007A', Icon: ShoppingBag },
-  { key: 'pend', label: 'Pendientes', activeColor: '#74E300', Icon: CheckSquare },
-  { key: 'gastos', label: 'Gastos', activeColor: '#E02438', Icon: Wallet },
+  { key: 'cal', label: 'Calendario', bgColor: '#38B6DB', Icon: Calendar },
+  { key: 'menu', label: 'Menú', bgColor: '#FFFF00', Icon: UtensilsCrossed },
+  { key: 'compras', label: 'Compras', bgColor: '#FF007A', Icon: ShoppingBag },
+  { key: 'pend', label: 'Pendientes', bgColor: '#74E300', Icon: CheckSquare },
+  { key: 'gastos', label: 'Gastos', bgColor: '#E02438', Icon: Wallet },
 ];
 
 export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
@@ -31,12 +31,13 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
       aria-label="Navegación principal"
       className="fixed bottom-0 left-0 right-0 z-40 flex justify-center pointer-events-none"
     >
+      {/* White wheatpasted poster wall backing separating all 5 mini-afiches */}
       <div
-        className="pointer-events-auto w-full max-w-[390px] bg-black border-t border-white/80"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        className="pointer-events-auto w-full max-w-[390px] bg-white p-[3px]"
+        style={{ paddingBottom: 'max(3px, env(safe-area-inset-bottom))' }}
       >
-        <div className="grid grid-cols-5 items-center h-[54px]">
-          {NAV_ITEMS.map(({ key, label, activeColor, Icon }) => {
+        <div className="grid grid-cols-5 gap-[3px] h-[52px]">
+          {NAV_ITEMS.map(({ key, label, bgColor, Icon }) => {
             const isActive = activeTab === key;
 
             return (
@@ -46,12 +47,16 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
                 onClick={() => onSelectTab(key)}
                 aria-current={isActive ? 'page' : undefined}
                 aria-label={label}
-                className="flex items-center justify-center h-full cursor-pointer transition-colors duration-150 text-white/40 hover:text-white/80"
-                style={isActive ? { color: activeColor } : undefined}
+                style={{ backgroundColor: bgColor }}
+                className={`flex items-center justify-center h-full rounded-none text-black cursor-pointer transition-shadow duration-150 ${
+                  isActive
+                    ? 'shadow-[inset_0_0_0_2.5px_#000000]'
+                    : ''
+                }`}
               >
                 <Icon
-                  className="w-[22px] h-[22px]"
-                  strokeWidth={isActive ? 2.5 : 1.75}
+                  className="w-[23px] h-[23px]"
+                  strokeWidth={isActive ? 2.75 : 2}
                 />
               </button>
             );

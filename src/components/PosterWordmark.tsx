@@ -223,25 +223,32 @@ export function PosterWordmark({
           transform={`translate(${item.posX}, ${item.translateY}) scale(${item.sx}, ${item.sy})`}
         >
           {strokeColor && shadowOffset > 0 && (
-            <g transform={`translate(${shadowOffset}, ${shadowOffset})`}>
-              <path
-                d={item.glyph.d}
-                fill={strokeColor}
-                fillRule="evenodd"
-                stroke={strokeColor}
-                strokeWidth={strokeWidth}
-                strokeLinejoin="round"
-              />
-              {item.glyph.acuteD && (
-                <path
-                  d={item.glyph.acuteD}
-                  fill={strokeColor}
-                  stroke={strokeColor}
-                  strokeWidth={strokeWidth}
-                  strokeLinejoin="round"
-                />
-              )}
-            </g>
+            <>
+              {Array.from({ length: Math.max(1, Math.round(shadowOffset)) }, (_, step) => {
+                const offset = ((step + 1) / Math.max(1, Math.round(shadowOffset))) * shadowOffset;
+                return (
+                  <g key={step} transform={`translate(${offset}, ${offset})`}>
+                    <path
+                      d={item.glyph.d}
+                      fill={strokeColor}
+                      fillRule="evenodd"
+                      stroke={strokeColor}
+                      strokeWidth={strokeWidth}
+                      strokeLinejoin="round"
+                    />
+                    {item.glyph.acuteD && (
+                      <path
+                        d={item.glyph.acuteD}
+                        fill={strokeColor}
+                        stroke={strokeColor}
+                        strokeWidth={strokeWidth}
+                        strokeLinejoin="round"
+                      />
+                    )}
+                  </g>
+                );
+              })}
+            </>
           )}
           <path
             d={item.glyph.d}
